@@ -32,8 +32,8 @@
 
                 <section data-auto-animate>
                     <span class="menu-title" style="display: none">NILM</span>
-                    <h3 class="r-fit-text">Non-Intrusive Load Monitoring</h3>
-                    <p class="name" style="font-size: 25px;">Newcastle University</p>
+                    <h1>Non-Intrusive Load Monitoring</h1>
+                    <p class="name" style="font-size: 35px;">Newcastle University</p>
                     <ul style="font-size: 35px;">
                         <li>Hart85 Method</li>
                         <li>Combinatorial Optimization (CO)</li>
@@ -46,7 +46,38 @@
                 </section>
 
                 <section>
-                    <h2>Har85 Method</h2>
+                    <h2>Overview</h2>
+                    <div class="row">
+                        <div class="col col-4">
+                            <div class="row">
+                                <img src="images/hart.png" />
+                                <p style="font-size: 30px;">Har85 Method</p>
+                            </div>
+                        </div>
+                        <div class="col col-4">
+                            <div class="row">
+                                <img src="images/co.png" />
+                                <p style="font-size: 30px;">Combinatorial Optimization (CO)</p>
+                            </div>
+                        </div>
+                        <div class="col col-4">
+                            <div class="row">
+                                <img src="images/fhmm.png" />
+                                <p style="font-size: 30px;">Fitting Hidden Marcov Model (FHMM)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <ul style="list-style: none; font-size: 35px;">
+                            <li><p>The Hart85 method was the pioneering work that initiated research in the field of NILM (Unsupervised Clustering).</p></li>
+                            <!-- <li><p>Both CO and FHMM are wrose than Hart85 because they rely on KMeans clustering and require  the max number of appliances to be pre-defined before training.</p></li> -->
+                            <!-- <li><p>If there is one missing appliance and readings from appliance meters does not sum to main meter, the missing appliance will be amalgamated info other appliances</p></li> -->
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Har85 Method (Feature + Clustering)</h2>
                     <div class="row">
                         <div class="col col-4">
                             <div class="row">
@@ -70,11 +101,21 @@
                     <hr />
                     <div style="text-align: left;" class="row">
                         <ul style="list-style-type: none;">
+                            <li><p style="font-size: 35px;">We can combine Agglomerative Clustering with Hart85 to achieve online learning (No TM).</p></li>
                             <li><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8686047"><p style="font-size: 15px;"> Event Detection: Rehman, Attique Ur, et al. "Event-detection algorithms for low sampling nonintrusive load monitoring systems based on low complexity statistical features." IEEE Transactions on Instrumentation and Measurement 69.3 (2019): 751-759.</p></a></li>
                             <li><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9465789"><p style="font-size: 15px;">Rehman, Attique Ur, et al. "Comparative evaluation of machine learning models and input feature space for non-intrusive load monitoring." Journal of Modern Power Systems and Clean Energy 9.5 (2021): 1161-1171.</p></a></li>
                         </ul>
                     </div>
                 </section>
+
+                <section>
+                    <h2>Combinatorial Optimization (CO)</h2>
+                </section>
+
+                <section>
+                    <h2>Finding Hidden Marcov Model (FHMM)</h2>
+                </section>
+
 
                 <section>
                     <h2>Thanks</h2>
