@@ -35,9 +35,15 @@
                     <h1>Non-Intrusive Load Monitoring</h1>
                     <p class="name" style="font-size: 35px;">Newcastle University</p>
                     <ul style="font-size: 35px;">
-                        <li>Hart85 Method</li>
-                        <li>Combinatorial Optimization (CO)</li>
-                        <li>Fitting Hidden Markov Models (FHMM)</li>
+                        <li>
+                            Unsupervised Learning
+                            <ul>
+                                <li>Hart85 Method</li>
+                                <li>Combinatorial Optimization (CO)</li>
+                                <li>Fitting Hidden Markov Models (FHMM)</li>
+                            </ul>                            
+                        </li>
+                        <li>Benchmark: Supervised Learning</li>
                     </ul>
                     <p style="font-size: 22px;"><i class="fab fa-github"></i> &nbsp; <a href="https://github.com/wuhanstudio/nilm-talk">Source Code</a></p>
 
@@ -101,9 +107,9 @@
                     <hr />
                     <div style="text-align: left;" class="row">
                         <ul style="list-style-type: none;">
+                            <li><p style="font-size: 35px;">Input: Transition (W) and Duration (second), require both rising edge and falling edge.</p></li>
                             <li><p style="font-size: 35px;">We can combine Agglomerative Clustering with Hart85 to achieve online learning (No TM).</p></li>
                             <li><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8686047"><p style="font-size: 15px;"> Event Detection: Rehman, Attique Ur, et al. "Event-detection algorithms for low sampling nonintrusive load monitoring systems based on low complexity statistical features." IEEE Transactions on Instrumentation and Measurement 69.3 (2019): 751-759.</p></a></li>
-                            <li><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9465789"><p style="font-size: 15px;">Rehman, Attique Ur, et al. "Comparative evaluation of machine learning models and input feature space for non-intrusive load monitoring." Journal of Modern Power Systems and Clean Energy 9.5 (2021): 1161-1171.</p></a></li>
                         </ul>
                     </div>
                 </section>
@@ -113,27 +119,82 @@
                     <div class="row">
                         <div class="col col-4">
                             <img src="images/co_fridge.png" width="100%" alt="">
-                            <p>The energy consumtion of a fridge</p>
+                            <p>The energy consumption of a fridge.</p>
                         </div>
                         <div class="col col-4">
                             <img src="images/co_states.png" width="100%" alt="">
-                            <p>KMeans: three states [ 0, 193, 426]</p>
+                            <p>Use KMeans clustering to find states [ 0 (OFF), 193 (ON), 426 (ON)]</p>
                         </div>
                         <div class="col col-4" style="text-align: left;">
+                            <p>Input: Subsampled Readings</p>
                             <p>State Combination</p>
                             <ul>
                                 <li><p>App 1: [0, 193, 426]</p></li>
                                 <li><p>App 2: [0,  13, 1618]</p></li>
                             </ul>
-                            <p>Find a combination of states that has the smallest difference with the main meter.</p>
+                            <p>Find the combination of states that minimizes the total energy difference from the main meter.</p>
                         </div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <p style="text-align: left;">The clustering requires the disaggregated readings of each appliance (Unavailable for online learning).</p>
                     </div>
                 </section>
 
                 <section>
-                    <h2>Finding Hidden Marcov Model (FHMM)</h2>
+                    <h2>Fitting Hidden Marcov Model (FHMM)</h2>
+                    <div class="row">
+                        <div class="col col-4">
+                            <img src="images/co_fridge.png" width="100%" alt="">
+                            <p>The energy consumption of a fridge.</p>
+                        </div>
+                        <div class="col col-4">
+                            <img src="images/co_states.png" width="100%" alt="">
+                            <p>Use KMeans clustering to find states [ 0 (OFF), 193 (ON), 426 (ON)]</p>
+                        </div>
+                        <div class="col col-4" style="text-align: left;">
+                            <p>Input: A sequence of readings</p>
+                            <ul>
+                                <li><p>Gaussian HMM</p></li>
+                                <li><p>EM Algorithm / Combine FHMM</p></li>
+                                <li><p>Viterbi Algorithm (Find most likely state sequence)</p></li>
+                                <li><p>Decode HMM state sequence</p></li>
+                            </ul>
+                            <p>Find the combination of states that minimizes the total energy difference from the main meter.</p>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <ul>
+                                <li>
+                                    <p style="text-align: left;">HMM requires the number of states to be known for each appliance.</p>
+                                </li>
+                                <li>
+                                    <p style="text-align: left;">The training process requires disaggregated readings for each appliance.</p>
+                                </li>
+                            </ul>
+                            <pre><code>
+            # Use Kmeans to find states for each appliance      # Build HMM model for each appliance
+            states = cluster(meter_data, max_num_clusters)      hmm.GaussianHMM(num_total_states, "full")
+                            </code></pre>
+                        </div>
                 </section>
 
+                <section>
+                    <h2>Benchmark (Supervised Learning)</h2>
+                    <div class="row">
+                        <div class="col col-12">
+                            <img src="images/benchmark.png" alt="" srcset="">
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <ul style="text-align: left; list-style: none;">
+                            <li><p>Virtually all existing supervised learning models yield promising results.</p></li>
+                        </ul>
+                    <p>
+                        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9465789"><p style="font-size: 25px;">Rehman, Attique Ur, et al. "Comparative evaluation of machine learning models and input feature space for non-intrusive load monitoring." Journal of Modern Power Systems and Clean Energy 9.5 (2021): 1161-1171.</p></a>
+                    </p>
+                </section>
 
                 <section>
                     <h2>Thanks</h2>
